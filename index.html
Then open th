@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaWorld - Connect. Share. Discover.</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px;background:#19191f;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{font-size:23px;font-weight:bold;color:#e879f9}
+button{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;font-weight:bold}
+.primary{background:#d946ef;color:white}
+nav{display:flex;justify-content:space-around;background:#19191f;padding:14px;position:sticky;bottom:0}
+nav button{background:transparent;color:white;font-size:20px}
+main{max-width:600px;margin:auto;padding:15px}
+h2{font-size:18px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 0}
+.story{text-align:center;min-width:65px;font-size:12px}
+.circle{width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f97316,#d946ef,#3b82f6);margin:auto auto 6px}
+.circle img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #19191f}
+.post{background:#1b1b23;border-radius:14px;margin:18px 0;overflow:hidden}
+.posthead{display:flex;align-items:center;gap:10px;padding:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#7c3aed}
+.post img{width:100%;display:block;max-height:500px;object-fit:cover}
+.actions{padding:12px;display:flex;gap:18px}
+.actions button{background:transparent;color:white;font-size:21px;padding:0}
+.caption{padding:0 13px 15px;font-size:14px}
+.muted{color:#aaa}
+#profile,#upload{display:none}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#252530;color:white;border:1px solid #444;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">InstaWorld</div>
+<button class="primary" onclick="showUpload()">＋ Share</button>
+</header>
+<main>
+<section id="feed">
+<h2>Stories</h2>
+<div class="stories">
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=12"></div>You</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=32"></div>Alex</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=47"></div>Maria</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=15"></div>David</div>
+<div class="story"><div class="circle"><img src="https://i.pravatar.cc/100?img=25"></div>Sarah</div>
+</div>
+<h2>Discover posts</h2>
+<div id="posts">
+<article class="post">
+<div class="posthead"><div class="avatar"></div><b>InstaWorld</b></div>
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Beautiful landscape">
+<div class="actions">
+<button onclick="like(this)">♡</button>
+<button onclick="comment()">💬</button>
+<button onclick="sharePost()">↗</button>
+</div>
+<div class="caption"><b>InstaWorld</b> Welcome to your new social world! 🌍<br><span class="muted">Be the first to share a moment.</span></div>
+</article>
+</div>
+</section>
+<section id="upload">
+<h2>Share a moment</h2>
+<input id="photo" type="file" accept="image/*,video/*">
+<textarea id="caption" placeholder="Write a caption..."></textarea>
+<button class="primary" onclick="publish()">Publish post</button>
+<button onclick="showFeed()">Cancel</button>
+</section>
+<section id="profile">
+<h2>Your profile</h2>
+<div class="avatar"></div>
+<h3>Welcome to InstaWorld</h3>
+<p class="muted">Your profile will appear here.</p>
+</section>
+</main>
+<nav>
+<button onclick="showFeed()">⌂</button>
+<button onclick="showFeed()">⌕</button>
+<button onclick="showUpload()">＋</button>
+<button onclick="showProfile()">♙</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+function like(btn){btn.textContent=btn.textContent==="♡"?"♥":"♡";btn.style.color=btn.textContent==="♥"?"#f43f5e":"white";}
+function comment(){alert("Comments will be connected soon!");}
+function sharePost(){if(navigator.share)navigator.share({title:"InstaWorld",text:"Discover InstaWorld!"});else alert("Welcome to InstaWorld!");}
+function showFeed(){feed.style.display="block";upload.style.display="none";profile.style.display="none";}
+function showUpload(){feed.style.display="none";upload.style.display="block";profile.style.display="none";}
+function showProfile(){feed.style.display="none";upload.style.display="none";profile.style.display="block";}
+function publish(){
+const file=document.getElementById("photo").files[0];
+const caption=document.getElementById("caption").value;
+if(!file){alert("Please choose a photo or video.");return;}
+const url=URL.createObjectURL(file);
+const post=document.createElement("article");
+post.className="post";
+post.innerHTML=`<div class="posthead"><div class="avatar"></div><b>You</b></div><div class="media"></div><div class="actions"><button onclick="like(this)">♡</button><button onclick="comment()">💬</button></div><div class="caption"></div>`;
+const media=post.querySelector(".media");
+const element=document.createElement(file.type.startsWith("video/")?"video":"img");
+element.src=url;
+if(element.tagName==="VIDEO"){element.controls=true;element.style.width="100%";}
+else{element.style.width="100%";}
+media.appendChild(element);
+post.querySelector(".caption").textContent=caption;
+document.getElementById("posts").prepend(post);
+showFeed();
+}
+</script>
+</body>
+</html>
