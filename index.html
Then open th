@@ -34,6 +34,7 @@ h2{font-size:18px}
 input,textarea{width:100%;padding:12px;margin:8px 0;background:#252530;color:white;border:1px solid #444;border-radius:8px}
 </style>
 </head>
+<script src="app.js"></script>
 <body>
 <header>
 <div class="logo">InstaWorld</div>
